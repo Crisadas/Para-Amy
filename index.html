@@ -1,0 +1,171 @@
+<html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Amy</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Segoe UI', sans-serif;
+        }
+
+        body{
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fad0c4);
+            overflow:hidden;
+        }
+
+        .container{
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(12px);
+            padding:40px;
+            border-radius:25px;
+            text-align:center;
+            width:90%;
+            max-width:700px;
+            color:white;
+            box-shadow:0 10px 30px rgba(0,0,0,0.2);
+            animation: aparecer 1.2s ease;
+        }
+
+        h1{
+            font-size:3rem;
+            margin-bottom:15px;
+        }
+
+        .heart{
+            font-size:3rem;
+            animation: latido 1.2s infinite;
+        }
+
+        p{
+            font-size:1.2rem;
+            margin:20px 0;
+            line-height:1.7;
+        }
+
+        button{
+            background:white;
+            color:#ff4f81;
+            border:none;
+            padding:15px 30px;
+            border-radius:50px;
+            font-size:1rem;
+            cursor:pointer;
+            transition:0.3s;
+            font-weight:bold;
+        }
+
+        button:hover{
+            transform:scale(1.08);
+            background:#ffe5ee;
+        }
+
+        #mensaje{
+            margin-top:25px;
+            font-size:1.3rem;
+            font-weight:bold;
+            min-height:80px;
+            transition:0.3s;
+        }
+
+        .flor{
+            position:absolute;
+            font-size:25px;
+            animation: caer linear infinite;
+            opacity:0.8;
+        }
+
+        @keyframes latido{
+            0%,100%{transform:scale(1);}
+            50%{transform:scale(1.25);}
+        }
+
+        @keyframes aparecer{
+            from{
+                opacity:0;
+                transform:translateY(40px);
+            }
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+        }
+
+        @keyframes caer{
+            from{
+                transform:translateY(-100px);
+            }
+            to{
+                transform:translateY(110vh);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="heart">❤️</div>
+
+    <h1>Para Amy</h1>
+
+    <p>
+        Esta pequeña página fue creada para recordarte algo muy importante:
+        eres más fuerte de lo que imaginas, más valiosa de lo que crees y
+        capaz de lograr cosas increíbles.
+    </p>
+
+    <button onclick="mostrarMensaje()">
+        Ver un mensaje para Amy ✨
+    </button>
+
+    <div id="mensaje">
+        Presiona el botón para recibir un mensaje especial.
+    </div>
+</div>
+
+<script>
+
+const mensajes = [
+    "Amy, cada día que sigues adelante es una victoria. 🌷",
+    "Nunca olvides lo increíble que eres y todo lo que has logrado. ✨",
+    "Tu sonrisa tiene el poder de iluminar días enteros. ☀️",
+    "Aunque el camino sea difícil, tienes la fuerza para recorrerlo. 💖",
+    "Amy, mereces cosas hermosas y momentos felices. 🌸",
+    "Confía en ti, porque tienes más capacidad de la que imaginas. ⭐",
+    "Los días grises también terminan, y el sol vuelve a salir. 🌈",
+    "Tu esfuerzo de hoy será el orgullo de mañana. 🌹",
+    "Eres importante, especial y apreciada más de lo que crees. 💕",
+    "Sigue adelante Amy, grandes cosas te esperan. 🦋"
+];
+
+function mostrarMensaje(){
+    const mensaje =
+        mensajes[Math.floor(Math.random() * mensajes.length)];
+
+    document.getElementById("mensaje").innerHTML = mensaje;
+}
+
+// Flores cayendo
+for(let i=0;i<25;i++){
+    const flor = document.createElement("div");
+    flor.classList.add("flor");
+    flor.innerHTML = "🌸";
+    flor.style.left = Math.random()*100 + "vw";
+    flor.style.animationDuration = (5 + Math.random()*6) + "s";
+    flor.style.fontSize = (15 + Math.random()*25) + "px";
+    flor.style.animationDelay = Math.random()*5 + "s";
+    document.body.appendChild(flor);
+}
+
+</script>
+
+</body>
+</html>
